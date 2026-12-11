@@ -50,7 +50,7 @@
   <a class="btn" href="ECE155_Team10_Final_Report.pdf">Read the final report (PDF)</a>
   <a class="btn ghost" href="ECE155_Team10_Poster.pdf">Demo Day poster</a>
   <a class="btn ghost" href="https://github.com/dantdani/ece155-team10-drone">Code and flight logs</a>
-  <nav><a href="#what">The project</a><a href="#hardware">Hardware</a><a href="#control">Controllers</a><a href="#flight">Flight video</a><a href="#results">Results</a><a href="#lessons">Lessons</a><a href="#team">Team</a></nav>
+  <nav><a href="#what">The project</a><a href="#hardware">Hardware</a><a href="#control">Controllers</a><a href="#flight">Demo flight</a><a href="#results">Results</a><a href="#lessons">Lessons</a><a href="#team">Team</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -70,7 +70,7 @@
 <section id="flight">
   <h2>Flight</h2>
   <div class="side">
-    <figure style="margin:0"><video controls preload="metadata" playsinline poster="media/flight_poster.jpg"><source src="media/flight.mp4" type="video/mp4"></video><figcaption>A flight test with the ESP32-S3 controller.</figcaption></figure>
+    <figure style="margin:0"><video controls preload="metadata" playsinline poster="media/flight_poster.jpg"><source src="media/flight.mp4" type="video/mp4"></video><figcaption>Our Demo Day flight demonstration (December 8), flown on the ESP32-S3 controller.</figcaption></figure>
     <div><p>Every flight follows the same script. The motors spin up slowly until the rangefinder sees the drone leave the floor; the controller remembers that throttle as its hover point, climbs along a reference that never moves faster than 0.25 m/s, holds, and walks the reference back down to land.</p>
     <p>The hardest moment is lift-off: one foot always leaves the floor first and gives the drone a small sideways push. The optical-flow loop sees the drift and leans against it, usually settling it within about a second and a half.</p></div>
   </div>
@@ -117,7 +117,8 @@
 </section>
 
 <section id="poster">
-  <h2>Demo Day poster</h2>
+  <h2>Demo Day</h2>
+  <p>At Demo Day on December 8 we flew the drone live (the video above) and used the poster to walk visitors through the control system we built, the tradeoffs behind our design choices, and the problems we ran into and worked through along the way.</p>
   <figure><a href="ECE155_Team10_Poster.pdf"><img src="media/poster.jpg" alt="Demo Day poster"></a><figcaption>Our poster from Demo Day, December 8. Click for the full PDF.</figcaption></figure>
 </section>
 
