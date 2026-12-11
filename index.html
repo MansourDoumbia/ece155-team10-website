@@ -60,7 +60,7 @@
   <p>We set out to build a small quadrotor that flies itself: you type one command, and it takes off, climbs to a set height, stays over the spot it left from, and lands. There is no pilot and no radio transmitter.</p>
   <p>A quadrotor is a good test of feedback control because it cannot fly without it. With all four motors at the same speed, the slightest tilt sends part of the thrust sideways and the drone slides off, faster and faster. Small differences between motors, an off-centre battery and air bouncing off the floor push it somewhere new every flight. The only way to hover is to measure the motion and correct it hundreds of times per second.</p>
   <div class="grid">
-    <div class="card"><b>Hover attitude</b><span class="stat">&plusmn;0.2&deg;</span><br>roll and pitch, 1&sigma; (Teensy build)</div>
+    <div class="card"><b>Hover attitude</b><span class="stat">0.2&ndash;0.8&deg;</span><br>roll and pitch, 1&sigma; (Teensy build)</div>
     <div class="card"><b>Height hold</b><span class="stat">&lt; 2 cm</span><br>steady-state error at 0.3 m and 1.0 m</div>
     <div class="card"><b>Drift speed</b><span class="stat">0.18 &rarr; 0.04 m/s</span><br>without vs. with optical-flow feedback</div>
     <div class="card"><b>Autonomous flights</b><span class="stat">10</span><br>logged hovers on two flight computers</div>
@@ -72,7 +72,7 @@
   <div class="side">
     <figure style="margin:0"><video controls preload="metadata" playsinline poster="media/flight_poster.jpg"><source src="media/flight.mp4" type="video/mp4"></video><figcaption>Our Demo Day flight demonstration (December 8), flown on the ESP32-S3 controller.</figcaption></figure>
     <div><p>Every flight follows the same script. The motors spin up slowly until the rangefinder sees the drone leave the floor; the controller remembers that throttle as its hover point, climbs along a reference that never moves faster than 0.25 m/s, holds, and walks the reference back down to land.</p>
-    <p>The hardest moment is lift-off: one foot always leaves the floor first and gives the drone a small sideways push. The optical-flow loop sees the drift and leans against it, usually settling it within about a second and a half.</p></div>
+    <p>The hardest moment is lift-off: one foot always leaves the floor first and gives the drone a small sideways push. The optical-flow loop sees the drift and leans against it, settling it in about 1.4 s.</p></div>
   </div>
 </section>
 
@@ -81,7 +81,7 @@
   <p><b>Actuators:</b> four brushless motors with 5-inch propellers on a 330 mm frame. Speeding up one side tilts the drone; speeding up the clockwise or counter-clockwise pair turns it.</p>
   <p><b>Sensors:</b> an inertial measurement unit (IMU) that senses tilt and rotation, and a downward-looking module (MicoAir MTF-01) with a laser rangefinder for height and a small camera that measures how fast the floor slides by (optical flow).</p>
   <p><b>Controller:</b> a microcontroller running our own flight code at 500 times per second, first a Teensy 4.1, then an ESP32-S3 after the Teensy's USB port failed three days before Demo Day.</p>
-  <p><b>Control objective:</b> hold the drone level, at a commanded height, and over its take-off point, then land. All tests were indoors on a centre tether for safety.</p>
+  <p><b>Control objective:</b> hold the drone level, at a commanded height, and over its take-off point, then land. All logged test flights were flown indoors on a centre tether for safety; the Demo Day flight in the video was flown without it.</p>
 <div class="pair">
     <figure><img src="media/photo2.jpg" alt="Top view"><figcaption>From above, with the electronics tray in place.</figcaption></figure>
     <figure><img src="media/photo3.jpg" alt="Underside"><figcaption>Underside: an ESC on each arm and the MTF-01 sensor in its red mount.</figcaption></figure>
@@ -138,7 +138,7 @@
 </main>
 
 <footer><div class="wrap">
-  <a href="ECE155_Team10_Final_Report.pdf"><b>Final report (PDF)</b></a> &middot; <a href="ECE155_Team10_Poster.pdf">Poster</a> &middot; <a href="https://github.com/MansourDoumbia/ece155-team10-drone">Source code and flight logs</a><br>
+  <a href="ECE155_Team10_Final_Report.pdf"><b>Final report (PDF)</b></a> &middot; <a href="ECE155_Team10_Poster.pdf">Poster</a> &middot; <a href="https://github.com/MansourDoumbia/ece155-team10-drone">Source code and flight logs</a> &middot; <a href="analysis/analysis.py">Analysis script</a><br>
   ECE 155 Team 10, Harvard University, December 2026.
 </div></footer>
 </body>
