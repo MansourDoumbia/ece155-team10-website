@@ -3,114 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team 10 Quadrotor | ECE 155 Fall 2026</title>
+<title>Autonomous Indoor Quadcopter | ECE 155 Team 10</title>
 <style>
-  :root { --ink:#1c2430; --muted:#5b6675; --accent:#1f4e9c; --line:#e3e7ee; --bg:#fafbfc; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); line-height:1.65; }
-  header { background:#fff; border-bottom:1px solid var(--line); }
-  .wrap { max-width:920px; margin:0 auto; padding:0 24px; }
-  header .wrap { padding-top:48px; padding-bottom:36px; }
-  h1 { font-size:2.1rem; line-height:1.2; margin:0 0 10px; font-weight:600; }
-  .sub { color:var(--muted); font-size:1.05rem; margin:0 0 22px; }
-  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:11px 20px; border-radius:6px; font-family:system-ui, sans-serif; font-size:.95rem; font-weight:600; }
-  .btn.ghost { background:#fff; color:var(--accent); border:1px solid var(--accent); margin-left:8px; }
-  nav { font-family:system-ui, sans-serif; font-size:.9rem; margin-top:26px; }
-  nav a { color:var(--muted); margin-right:18px; text-decoration:none; }
-  nav a:hover { color:var(--accent); }
-  section { padding:40px 0 8px; }
-  h2 { font-size:1.5rem; margin:0 0 14px; font-weight:600; }
-  p { margin:0 0 14px; }
-  figure { margin:22px 0 28px; background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; }
-  figure img { width:100%; height:auto; display:block; }
-  figcaption { color:var(--muted); font-size:.92rem; margin-top:10px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin:18px 0; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; }
-  .card b { display:block; font-family:system-ui, sans-serif; font-size:.8rem; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
-  .stat { font-size:1.6rem; font-weight:600; }
-  table { width:100%; border-collapse:collapse; background:#fff; font-size:.95rem; margin:14px 0 24px; }
-  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-family:system-ui, sans-serif; font-size:.85rem; color:var(--muted); }
-  .met { color:#1d7a46; font-weight:600; } .part { color:#a26a00; font-weight:600; } .no { color:#a32d2d; font-weight:600; }
-  footer { margin-top:40px; padding:28px 0 48px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; background:#fff; }
-  a { color:var(--accent); }
+  body { margin: 0; background: #fdfdfb; color: #222; font: 17px/1.6 Charter, "Iowan Old Style", Georgia, serif; }
+  main, header, footer { max-width: 740px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 56px; padding-bottom: 8px; }
+  h1 { font-size: 30px; line-height: 1.25; font-weight: normal; margin: 0 0 8px; }
+  .byline { color: #555; margin: 0 0 4px; }
+  .links { margin: 18px 0 0; font-size: 16px; }
+  .links a { margin-right: 18px; }
+  h2 { font-size: 21px; font-weight: normal; margin: 44px 0 10px; padding-top: 14px; border-top: 1px solid #ddd; }
+  a { color: #1a4f8b; }
+  figure { margin: 24px 0; }
+  figure img, figure video { width: 100%; height: auto; display: block; border: 1px solid #e2e2dc; }
+  figcaption { font-size: 14.5px; color: #666; margin-top: 6px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .video { max-width: 360px; }
+  .side { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0; }
+  td, th { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid #e5e5e0; vertical-align: top; }
+  th { font-weight: normal; color: #666; }
+  footer { color: #777; font-size: 14px; padding-top: 40px; padding-bottom: 60px; }
+  @media (max-width: 640px) { .pair, .side { grid-template-columns: 1fr; } .video { max-width: none; } }
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>Feedback control of an autonomous quadrotor</h1>
-  <p class="sub">ECE 155: Systems and Control, Harvard University, Fall 2026 &middot; Team 10: Sasha Caracalos, Dandi Desta, Mansour Doumbia, Ali Sediqe</p>
-  <a class="btn" href="ECE155_Team10_Final_Report.pdf">Read the final report (PDF)</a>
-  <a class="btn ghost" href="https://github.com/dantdani/ece155-team10-drone">Code and flight logs</a>
-  <nav><a href="#what">The project</a><a href="#hardware">Hardware</a><a href="#control">Controllers</a><a href="#results">Results</a><a href="#lessons">Lessons</a><a href="#team">Team</a></nav>
-</div></header>
+<header>
+  <h1>Autonomous indoor quadcopter</h1>
+  <p class="byline">Sasha Caracalos, Dandi Desta, Mansour Doumbia and Ali Sediqe</p>
+  <p class="byline">ECE 155: Systems and Control, Harvard SEAS, Fall 2026 (Team 10)</p>
+  <p class="links"><a href="ECE155_Team10_Final_Report.pdf">Final report (PDF)</a> <a href="ECE155_Team10_Poster.pdf">Demo Day poster</a> <a href="https://github.com/dantdani/ece155-team10-drone">Code and flight logs</a></p>
+</header>
 
-<main class="wrap">
-<section id="what">
-  <h2>What we wanted to build</h2>
-  <p>We set out to build a small quadrotor that flies itself: you type one command, and it takes off, climbs to a set height, stays over the spot it left from, and lands. There is no pilot and no radio transmitter.</p>
-  <p>A quadrotor is a good test of feedback control because it cannot fly without it. With all four motors at the same speed, the slightest tilt sends part of the thrust sideways and the drone slides off, faster and faster. Small differences between motors, an off-centre battery and air bouncing off the floor push it somewhere new every flight. The only way to hover is to measure the motion and correct it hundreds of times per second.</p>
-  <div class="grid">
-    <div class="card"><b>Hover attitude</b><span class="stat">&plusmn;0.2&deg;</span><br>roll and pitch, 1&sigma; (Teensy build)</div>
-    <div class="card"><b>Height hold</b><span class="stat">&lt; 2 cm</span><br>steady-state error at 0.3 m and 1.0 m</div>
-    <div class="card"><b>Drift speed</b><span class="stat">0.18 &rarr; 0.04 m/s</span><br>without vs. with optical-flow feedback</div>
-    <div class="card"><b>Autonomous flights</b><span class="stat">10</span><br>logged hovers on two flight computers</div>
+<main>
+<figure>
+  <img src="media/photo1.jpg" alt="The finished quadcopter on a lab bench">
+  <figcaption>The quadcopter on the bench. The coloured dots mark each motor (FL, FR, BL, BR), which saved us a lot of confusion during testing.</figcaption>
+</figure>
+
+<p>For our ECE 155 project we built a small quadcopter and wrote its flight controller from scratch. You type one command on a laptop, and the drone takes off, climbs to a set height, holds its position over the take-off spot, and lands. It has no GPS and no pilot. It works out where it is from three sensors: an IMU for tilt and rotation, a laser rangefinder for height, and a small downward-facing camera that watches the floor move (optical flow).</p>
+<p>We picked a quadcopter because it can't fly at all without feedback. With all four motors at the same speed, the slightest tilt sends part of the thrust sideways, and the drone slides off faster and faster. To hover, it has to measure its motion and correct it hundreds of times a second.</p>
+
+<h2>Flight</h2>
+<div class="side">
+  <figure class="video" style="margin-top:4px">
+    <video controls preload="metadata" playsinline poster="media/flight_poster.jpg">
+      <source src="media/flight.mp4" type="video/mp4">
+    </video>
+    <figcaption>A flight test with the ESP32-S3 controller.</figcaption>
+  </figure>
+  <div>
+    <p>Every flight follows the same script. The motors spin up slowly until the rangefinder sees the drone leave the floor. The controller remembers that throttle as its hover point, climbs gently along a reference that never moves faster than 0.25&nbsp;m/s, holds for a few seconds, and then walks the reference back down to land.</p>
+    <p>The moment of lift-off is the hardest part. One foot always leaves the floor before the others, and that gives the drone a small sideways push. The optical-flow loop sees the drift and leans against it, and the drone usually settles within about a second and a half.</p>
   </div>
-</section>
+</div>
 
-<section id="hardware">
-  <h2>The hardware, in plain terms</h2>
-  <p><b>Actuators:</b> four brushless motors with 5-inch propellers on a 330 mm frame. Speeding up one side tilts the drone; speeding up the clockwise or counter-clockwise pair turns it.</p>
-  <p><b>Sensors:</b> an inertial measurement unit (IMU) that senses tilt and rotation, and a downward-looking module (MicoAir MTF-01) with a laser rangefinder for height and a small camera that measures how fast the floor slides by (optical flow).</p>
-  <p><b>Controller:</b> a microcontroller running our own flight code at 500 times per second, first a Teensy 4.1, then an ESP32-S3 after the Teensy's USB port failed three days before Demo Day.</p>
-  <p><b>Control objective:</b> hold the drone level, at a commanded height, and over its take-off point, then land. All tests were indoors on a centre tether for safety.</p>
-</section>
+<h2>Hardware</h2>
+<p>The frame is a 330&nbsp;mm carbon quad with 2300&nbsp;KV brushless motors and 5-inch props, powered by a 3S LiPo. The electronics sit on a perfboard in a 3D-printed holder on top. Under the frame, a MicoAir MTF-01 looks straight down and provides both the laser height reading and the optical flow.</p>
+<div class="pair">
+  <figure><img src="media/photo2.jpg" alt="Top view of the drone"><figcaption>From above, with the electronics tray in place.</figcaption></figure>
+  <figure><img src="media/photo3.jpg" alt="Underside with MTF-01 sensor"><figcaption>The underside: four ESCs on the arms and the MTF-01 in its red mount at the centre.</figcaption></figure>
+</div>
+<figure>
+  <img src="media/photo4.jpg" alt="Flight controller board">
+  <figcaption>The final flight controller: an ESP32-S3 (bottom), a BNO086 IMU (red board) and a buck regulator that steps the battery down to 5&nbsp;V. The tray is labelled with our names.</figcaption>
+</figure>
+<p>This board was not our original plan. We flew first on a Teensy 4.1 with an MPU-6500 IMU, but the Teensy's USB port failed three days before Demo Day. We ported the whole controller to the ESP32-S3 over a weekend, swapped in the BNO086, and added a Bluetooth console so the drone no longer needs a cable.</p>
 
-<section id="control">
-  <h2>How the controller works</h2>
-  <p>The controller is a cascade of loops, each faster than the one around it. The fastest loop keeps the drone's rotation rates where they should be. Around it, an angle loop holds the drone level. Around that, the optical-flow loop asks for small tilts (never more than 5&deg;) to stop any sideways drift, and a separate altitude loop sets the overall throttle from the rangefinder.</p>
-  <figure><img src="figures/block_diagram.png" alt="Feedback control block diagram"><figcaption>The feedback architecture. Outer loops (position from optical flow, height from the rangefinder) set the targets of the inner attitude and rate loops.</figcaption></figure>
-  <p>We compared four versions of the same cascade: the rate loop without working integral action, the full PID without horizontal feedback (our baseline), the baseline plus the optical-flow hold, and finally that plus a heading hold. Details and equations are in Sections V and VII of the <a href="ECE155_Team10_Final_Report.pdf">report</a>.</p>
-</section>
+<h2>How the controller works</h2>
+<p>The controller is a set of loops nested inside each other, each faster than the one around it. The innermost loop keeps the rotation rates on target. Around it, an angle loop keeps the drone level. Around that, the optical-flow loop asks for small tilts, never more than 5&deg;, to cancel any drift. Separately, an altitude loop sets the overall throttle from the rangefinder. Everything runs at 500&nbsp;Hz.</p>
+<figure><img src="figures/block_diagram.png" alt="Feedback control block diagram"><figcaption>The feedback structure. The equations, gains and the reasoning behind them are in Sections IV and V of the report.</figcaption></figure>
 
-<section id="results">
-  <h2>What the data show</h2>
-  <p><b>Integral action was the difference between tipping and hovering.</b> Our frame needs a small, constant twist from the motors just to stay still. Without a working integrator the drone rolled to 13&deg; and spun; with it, roll and pitch stayed within half a degree.</p>
-  <figure><img src="figures/attitude.png" alt="Roll and pitch with and without integral action"><figcaption>Roll and pitch after lift-off, integrators inactive (left) and active (right). Real flight data.</figcaption></figure>
-  <p><b>Height follows a gentle reference with almost no overshoot.</b> The climb is deliberately limited to 0.25 m/s, which is why a 1 m climb takes about 4 s.</p>
-  <figure><img src="figures/altitude.png" alt="Height step responses"><figcaption>Measured height, rate-limited reference and target for 0.3 m and 1.0 m flights. Real flight data.</figcaption></figure>
-  <p><b>Optical flow stops the drift.</b> Every take-off kicks the drone sideways as one foot leaves the carpet first. With flow feedback, that push is gone in about 1.4 s; without it, the drone keeps sliding.</p>
-  <figure><img src="figures/ground_speed.png" alt="Ground speed with and without optical-flow feedback"><figcaption>Ground speed during a hover without (blue) and with (red) the optical-flow loop. Real flight data.</figcaption></figure>
-  <p><b>The new flight computer flew on its first try, but exposed a weak motor.</b> After the switch to the ESP32-S3 the drone flew with unchanged gains, but motor 4 needed about 220 &micro;s more than the others, and the climbs overshot.</p>
-  <figure><img src="figures/esp32.png" alt="ESP32 flights"><figcaption>The four ESP32 hovers: height (left) and motor commands (right). Real flight data.</figcaption></figure>
-  <table>
-    <tr><th>Objective</th><th>Target</th><th>Result</th></tr>
-    <tr><td>Attitude</td><td>&plusmn;5&deg; for 10 s</td><td><span class="met">Met</span> on the 1 m flights (13.6&ndash;18.6 s inside &plusmn;5&deg;)</td></tr>
-    <tr><td>Altitude</td><td>settle &lt; 2.5 s, overshoot &lt; 15%, error &lt; 10 cm</td><td><span class="part">Met at 0.3 m</span>; at 1 m settling took 3.7&ndash;4.3 s</td></tr>
-    <tr><td>Trajectory</td><td>RMS error &lt; 15 cm</td><td><span class="no">Not tested</span>; forward-leg mode built but not flown</td></tr>
-    <tr><td>Disturbance rejection</td><td>recover &lt; 3 s</td><td><span class="met">Met</span>: lift-off kick removed in about 1.4 s</td></tr>
-    <tr><td>Repeatability</td><td>4 of 5 trials</td><td><span class="met">Met</span> on the Teensy build; not on the ESP32 build</td></tr>
-  </table>
-</section>
+<h2>Results</h2>
+<p>The clearest lesson was how much integral action matters on a real airframe. Ours needs a small, steady twist from the motors just to stay still. When a bug kept the integrators switched off, the drone rolled to 13&deg; and slowly spun. Once that was fixed, roll and pitch stayed within half a degree.</p>
+<figure><img src="figures/attitude.png" alt="Roll and pitch with and without integral action"><figcaption>Roll and pitch after lift-off, with the integrators inactive (left) and working (right).</figcaption></figure>
+<p>Height tracks its reference closely. At both 0.3&nbsp;m and 1.0&nbsp;m the steady error was under 2&nbsp;cm and the overshoot at most 5%.</p>
+<figure><img src="figures/altitude.png" alt="Height response"><figcaption>Measured height against the reference for a 0.3 m and a 1.0 m flight.</figcaption></figure>
+<p>Turning on the optical-flow loop cut the drone's average drift from about 0.18&nbsp;m/s to 0.04&nbsp;m/s.</p>
+<figure><img src="figures/ground_speed.png" alt="Ground speed with and without optical flow"><figcaption>Ground speed during a hover without (blue) and with (red) the optical-flow loop.</figcaption></figure>
 
-<section id="lessons">
-  <h2>What we learned</h2>
-  <p>Most of our problems were not in the control law but in the measurements and the hardware: an IMU mounted on its edge, a flow sensor that reports angles rather than distances, carpet pile moving in the propeller wash and fooling the flow sensor near the floor, and four crashes from a side-tied tether, reversed propellers and a disabled yaw loop. Each one taught us to verify signs and calibrations before trusting a gain.</p>
-</section>
+<table>
+  <tr><th>Objective</th><th>Target</th><th>Outcome</th></tr>
+  <tr><td>Attitude</td><td>within &plusmn;5&deg; for 10&nbsp;s</td><td>Met on the 1&nbsp;m flights</td></tr>
+  <tr><td>Altitude</td><td>settle &lt; 2.5&nbsp;s, overshoot &lt; 15%, error &lt; 10&nbsp;cm</td><td>Met at 0.3&nbsp;m; slower to settle at 1&nbsp;m (by design)</td></tr>
+  <tr><td>Trajectory</td><td>RMS error &lt; 15&nbsp;cm</td><td>Built in firmware, not yet flown</td></tr>
+  <tr><td>Disturbance rejection</td><td>recover within 3&nbsp;s</td><td>Met (about 1.4&nbsp;s)</td></tr>
+  <tr><td>Repeatability</td><td>4 of 5 trials</td><td>Met on the Teensy build</td></tr>
+</table>
+<p>After the switch to the ESP32 the drone flew on the first try with the same gains, but its climbs overshot. The logs showed that the front-left motor needed about 220&nbsp;&micro;s more than the others to keep the drone level, which points to that motor or its ESC. The full analysis, including the problems we haven't solved, is in the <a href="ECE155_Team10_Final_Report.pdf">report</a>.</p>
 
-<section id="team">
-  <h2>Team</h2>
-  <p><b>Sasha Caracalos</b> (Applied Mathematics): modeling, controller design and data analysis.<br>
-     <b>Dandi Desta</b> (Electrical Engineering): electronics, wiring and embedded firmware.<br>
-     <b>Mansour Doumbia</b> (Mechanical Engineering): mechanical design, assembly and safety.<br>
-     <b>Ali Sediqe</b> (Bioengineering): testing, calibration, data collection and documentation.</p>
-  <p>Thanks to the ECE 155 course staff and lab for parts, training and advice. Background references are listed in the report.</p>
-</section>
+<h2>Poster</h2>
+<figure>
+  <a href="ECE155_Team10_Poster.pdf"><img src="media/poster.jpg" alt="Demo Day poster"></a>
+  <figcaption>Our Demo Day poster (December 8). Click for the full-resolution PDF.</figcaption>
+</figure>
+
+<h2>Team</h2>
+<p>Sasha Caracalos (Applied Mathematics) &middot; Dandi Desta (Electrical Engineering) &middot; Mansour Doumbia (Mechanical Engineering) &middot; Ali Sediqe (Bioengineering)</p>
+<p>Thanks to the ECE 155 course staff and the SEAS teaching labs for parts, training and a lot of patience.</p>
 </main>
 
-<footer><div class="wrap">
-  <a href="ECE155_Team10_Final_Report.pdf"><b>Final report (PDF)</b></a> &middot; <a href="https://github.com/dantdani/ece155-team10-drone">Source code and flight logs</a><br>
-  ECE 155 Team 10, Harvard University, December 2026.
-</div></footer>
+<footer>
+  <a href="ECE155_Team10_Final_Report.pdf">Final report</a> &middot; <a href="ECE155_Team10_Poster.pdf">Poster</a> &middot; <a href="https://github.com/dantdani/ece155-team10-drone">Source code</a><br>
+  ECE 155 Team 10, Harvard University, December 2026
+</footer>
 </body>
 </html>
